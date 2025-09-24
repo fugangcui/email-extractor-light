@@ -129,6 +129,7 @@ function isBlacklistedEmail(email) {
     /^no-?reply@/i,
     /^do-?not-?reply@/i,
     /^noreply@/i,
+    /^no_reply@/i,
     /^support@/i,
     /^help@/i,
     /^info@/i,

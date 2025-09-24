@@ -282,6 +282,22 @@ export default {
         const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
         currentUrl.value = new URL(tab.url).hostname
         
+        // Check if current page can be scripted
+        if (tab.url.startsWith('chrome://')) {
+          // throw new Error('Cannot script chrome:// pages')
+          return;
+        }
+        
+        if (tab.url.includes('chrome.google.com/webstore')) {
+          // throw new Error('The extensions gallery cannot be scripted')
+          return;
+        }
+        
+        if (tab.url.startsWith('chrome-extension://')) {
+          // throw new Error('Cannot script extension pages')
+          return;
+        }
+        
         // Direct injection approach - inject the extraction code directly
         const results = await chrome.scripting.executeScript({
           target: { tabId: tab.id },
@@ -538,8 +554,16 @@ export default {
         
       } catch (error) {
         console.error('Failed to extract emails:', error)
+        
+        // Handle specific error types
         if (error.message.includes('Cannot access')) {
-          showToast('Cannot access this page, please try a regular webpage', 'error')
+          showToast('Cannot access this page, please use on a regular webpage', 'error')
+        } else if (error.message.includes('extensions gallery')) {
+          showToast('Cannot be used on the Chrome Web Store page, please use on a regular webpage', 'error')
+        } else if (error.message.includes('chrome://')) {
+          showToast('Cannot be used on Chrome internal pages, please use on a regular webpage', 'error')
+        } else if (error.message.includes('scripted')) {
+          showToast('This page does not allow script injection, please try another webpage', 'error')
         } else {
           showToast('Extraction failed, please try again', 'error')
         }
@@ -729,7 +753,8 @@ export default {
           /do-?not-?reply/i,      // 匹配 do-not-reply, donotreply 等
           /noreply/i,             // 匹配 noreply
           /-noreply@/i,           // 匹配 xxx-noreply@
-          /noreply-/i,            // 匹配 noreply-xxx@
+          /noreply-/i, 
+          /no_reply/i,            // 匹配 noreply-xxx@
           
           // System/automated emails
           /^admin@/i,
