@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Email Extractor Light",
   "version": "1.0.0",
-  "description": "一个轻量级、隐私友好的Chrome邮箱提取插件，用于在当前网页中提取可见的电子邮件地址。",
+  "description": "A lightweight, privacy-friendly Chrome email extractor extension for extracting visible email addresses from the current webpage.",
   
   "permissions": [
     "activeTab",

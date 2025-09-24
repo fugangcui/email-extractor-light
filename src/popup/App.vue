@@ -8,9 +8,9 @@
         </div>
         <div class="title">
           <h1>Email Extractor Light</h1>
-          <p>轻量级邮箱提取工具</p>
+          <p>Lightweight Email Extraction Tool</p>
         </div>
-        <div class="header-support" @click="openBuyMeACoffee" title="支持开发者 ❤️">
+        <div class="header-support" @click="openBuyMeACoffee" title="Support the developer ❤️">
           ❤️
         </div>
       </div>
@@ -25,8 +25,8 @@
             @click="extractEmails"
             :disabled="isExtracting"
           >
-            <span v-if="!isExtracting">🔍 提取当前页面邮箱</span>
-            <span v-else>⏳ 正在提取中...</span>
+            <span v-if="!isExtracting">🔍 Extract emails from current page</span>
+            <span v-else>⏳ Extracting...</span>
           </button>
           
           <button 
@@ -35,8 +35,8 @@
             :disabled="isAnalyzing || !isLinkedInPage"
             v-if="isLinkedInPage"
           >
-            <span v-if="!isAnalyzing">🔗 分析LinkedIn个人资料链接</span>
-            <span v-else>⏳ 正在分析中...</span>
+            <span v-if="!isAnalyzing">🔗 Analyze LinkedIn profile links</span>
+            <span v-else>⏳ Analyzing...</span>
           </button>
       </div>
 
@@ -46,7 +46,7 @@
         <input 
           type="text" 
           v-model="searchQuery"
-          placeholder="🔎 搜索邮箱..."
+          placeholder="🔎 Search emails..."
           class="search-input"
         />
         
@@ -58,7 +58,7 @@
               v-model="filterAutoEmails"
               @change="applyFilters"
             />
-            <span>🚫 过滤自动化邮箱 (noreply, notifications 等)</span>
+            <span>🚫 Filter automated emails (noreply, notifications, etc.)</span>
           </label>
         </div>
       </div>
@@ -66,7 +66,7 @@
       <!-- LinkedIn Profiles List -->
       <div class="profile-list" v-if="profileLinks && profileLinks.length > 0">
         <div class="list-header">
-          <h3>找到的LinkedIn资料 ({{ profileLinks ? profileLinks.length : 0 }})</h3>
+          <h3>Found LinkedIn Profiles ({{ profileLinks ? profileLinks.length : 0 }})</h3>
         </div>
         
         <div class="profile-items">
@@ -80,10 +80,10 @@
               <div class="profile-title">{{ profile.title }}</div>
               <div class="profile-company">{{ profile.company }}</div>
               <a :href="profile.url" target="_blank" class="profile-link">
-                🔗 查看资料
+                🔗 View Profile
               </a>
               <button @click="generateEmailGuesses(profile)" class="guess-email-btn">
-                💡 生成邮箱猜测
+                💡 Generate Email Guesses
               </button>
             </div>
           </div>
@@ -98,12 +98,12 @@
               type="checkbox" 
               v-model="selectAll"
             />
-            <span>全选 ({{ selectedEmails ? selectedEmails.length : 0 }})</span>
+            <span>Select All ({{ selectedEmails ? selectedEmails.length : 0 }})</span>
           </label>
         </div>
         
         <div class="email-items">
-          <!-- 按域名分组显示 -->
+          <!-- Grouped by domain -->
           <div 
             v-for="(emails, domain) in groupedEmails" 
             :key="domain"
@@ -141,7 +141,7 @@
           @click="copyEmails"
           :disabled="!selectedEmails || selectedEmails.length === 0"
         >
-          📋 复制选中 ({{ selectedEmails ? selectedEmails.length : 0 }})
+          📋 Copy Selected ({{ selectedEmails ? selectedEmails.length : 0 }})
         </button>
         
         <button 
@@ -149,23 +149,23 @@
           @click="exportEmails"
           :disabled="!selectedEmails || selectedEmails.length === 0"
         >
-          💾 导出TXT
+          💾 Export TXT
         </button>
       </div>
 
-      <!-- Empty State - 真正没找到邮箱 -->
+      <!-- Empty State - No emails found -->
       <div class="empty-state" v-if="hasExtracted && (!allEmails || allEmails.length === 0) && (!emails || emails.length === 0)">
         <div class="empty-icon">📭</div>
-        <h3>未找到邮箱地址</h3>
-        <p>当前页面中没有检测到有效的邮箱地址</p>
+        <h3>No email addresses found</h3>
+        <p>No valid email addresses detected on the current page</p>
       </div>
 
-      <!-- Filtered State - 邮箱都被过滤了 -->
+      <!-- Filtered State - All emails filtered -->
       <div class="filtered-empty-state" v-if="hasExtracted && allEmails && allEmails.length > 0 && (!emails || emails.length === 0)">
         <div class="empty-icon">🔍</div>
-        <h3>所有邮箱都被过滤了</h3>
-        <p>找到了 {{ allEmails ? allEmails.length : 0 }} 个邮箱，但都被自动化邮箱过滤器过滤了</p>
-        <p class="hint-text">您可以取消上方的过滤选项来显示所有邮箱</p>
+        <h3>All emails have been filtered</h3>
+        <p>Found {{ allEmails ? allEmails.length : 0 }} emails, but all were filtered by the automated email filter</p>
+        <p class="hint-text">You can uncheck the filter option above to show all emails</p>
       </div>
 
       <!-- Initial State -->
@@ -173,15 +173,15 @@
         <div class="feature-list">
           <div class="feature-item">
             <span class="feature-icon">🔍</span>
-            <span>智能提取页面邮箱</span>
+            <span>Intelligently extract emails from the page</span>
           </div>
           <div class="feature-item">
             <span class="feature-icon">🛡️</span>
-            <span>本地处理，保护隐私</span>
+            <span>Local processing, privacy protected</span>
           </div>
           <div class="feature-item">
             <span class="feature-icon">📋</span>
-            <span>一键复制或导出</span>
+            <span>One-click copy or export</span>
           </div>
         </div>
       </div>
@@ -211,7 +211,7 @@ export default {
     const currentUrl = ref('')
     const profileLinks = ref([])
     const filterAutoEmails = ref(false)
-    const allEmails = ref([]) // 存储所有未过滤的邮箱
+    const allEmails = ref([]) // Store all unfiltered emails
     const toast = ref({ show: false, message: '', type: 'success' })
     
     // Computed
@@ -239,11 +239,11 @@ export default {
         groups[domain].push(email)
       })
       
-      // 按域名排序，邮箱数量多的在前
+      // Sort by domain, domains with more emails first
       const sortedGroups = Object.entries(groups)
         .sort((a, b) => b[1].length - a[1].length)
         .reduce((acc, [domain, emails]) => {
-          acc[domain] = emails.sort() // 域名内的邮箱也排序
+          acc[domain] = emails.sort() // Also sort emails within domain
           return acc
         }, {})
       
@@ -477,7 +477,7 @@ export default {
               }
               
               // 6. Filter and validate (only basic validation, no blacklist here)
-              // 黑名单过滤现在在前端UI控制，不在这里做
+              // Blacklist filtering is now handled in the frontend UI, not here
               
               const validEmails = Array.from(emails).filter(email => {
                 // Validate format
@@ -502,7 +502,7 @@ export default {
                 const isAsset = assetPatterns.some(pattern => pattern.test(email))
                 if (isAsset) return false
                 
-                // 不在这里应用黑名单，让前端UI控制
+                // Do not apply blacklist here, let frontend UI handle it
                 return true
               }).sort()
               
@@ -522,26 +522,26 @@ export default {
         if (results && results[0] && results[0].result) {
           const result = results[0].result
           if (result.success && result.emails) {
-            allEmails.value = result.emails // 保存所有邮箱
-            applyFilters() // 应用过滤
-            showToast(`成功提取 ${allEmails.value.length} 个邮箱`)
+            allEmails.value = result.emails // Save all emails
+            applyFilters() // Apply filter
+            showToast(`Successfully extracted ${allEmails.value.length} emails`)
           } else {
             emails.value = []
             allEmails.value = []
-            showToast('未找到邮箱地址', 'warning')
+            showToast('No email addresses found', 'warning')
           }
         } else {
           emails.value = []
           allEmails.value = []
-          showToast('提取过程中出现错误', 'error')
+          showToast('An error occurred during extraction', 'error')
         }
         
       } catch (error) {
-        console.error('提取邮箱失败:', error)
+        console.error('Failed to extract emails:', error)
         if (error.message.includes('Cannot access')) {
-          showToast('无法访问此页面，请尝试普通网页', 'error')
+          showToast('Cannot access this page, please try a regular webpage', 'error')
         } else {
-          showToast('提取失败，请重试', 'error')
+          showToast('Extraction failed, please try again', 'error')
         }
       } finally {
         isExtracting.value = false
@@ -560,10 +560,10 @@ export default {
       try {
         const emailText = (selectedEmails.value || []).join('\n')
         await navigator.clipboard.writeText(emailText)
-        showToast(`已复制 ${selectedEmails.value ? selectedEmails.value.length : 0} 个邮箱到剪贴板`)
+        showToast(`Copied ${selectedEmails.value ? selectedEmails.value.length : 0} emails to clipboard`)
       } catch (error) {
-        console.error('复制失败:', error)
-        showToast('复制失败', 'error')
+        console.error('Copy failed:', error)
+        showToast('Copy failed', 'error')
       }
     }
     
@@ -578,7 +578,7 @@ export default {
       a.click()
       
       URL.revokeObjectURL(url)
-      showToast(`已导出 ${selectedEmails.value ? selectedEmails.value.length : 0} 个邮箱`)
+      showToast(`Exported ${selectedEmails.value ? selectedEmails.value.length : 0} emails`)
     }
     
     const generateEmailGuesses = (profile) => {
@@ -587,14 +587,14 @@ export default {
         const firstName = nameParts[0] || ''
         const lastName = nameParts[nameParts.length - 1] || ''
         
-        // 尝试从公司信息中提取域名
+        // Try to extract domain from company info
         const company = profile.company.toLowerCase()
         const commonDomains = ['.com', '.org', '.net', '.co', '.io']
         
-        // 生成可能的域名
+        // Generate possible domains
         const possibleDomains = []
         
-        // 清理公司名称
+        // Clean company name
         const cleanCompany = company
           .replace(/inc\.|ltd\.|llc|corp\.|corporation|company|co\.|group|international|global|technologies|tech|software|solutions/gi, '')
           .replace(/[^a-z0-9]/g, '')
@@ -606,12 +606,12 @@ export default {
           })
         }
         
-        // 如果没有找到公司域名，使用通用域名
+        // If no company domain found, use generic domains
         if (possibleDomains.length === 0) {
           possibleDomains.push('company.com', 'email.com')
         }
         
-        // 生成邮箱格式
+        // Generate email formats
         const emailGuesses = []
         
         possibleDomains.forEach(domain => {
@@ -625,18 +625,18 @@ export default {
           }
         })
         
-        // 去重并限制数量
+        // Remove duplicates and limit number
         const uniqueGuesses = [...new Set(emailGuesses)].slice(0, 8)
         
-        // 将猜测的邮箱添加到邮箱列表
+        // Add guessed emails to email list
         allEmails.value = [...allEmails.value, ...uniqueGuesses]
-        applyFilters() // 重新应用过滤
+        applyFilters() // Re-apply filter
         
-        showToast(`为 ${profile.name} 生成了 ${uniqueGuesses.length} 个可能的邮箱`, 'warning')
+        showToast(`Generated ${uniqueGuesses.length} possible emails for ${profile.name}`, 'warning')
         
       } catch (error) {
-        console.error('生成邮箱猜测失败:', error)
-        showToast('生成失败，请重试', 'error')
+        console.error('Failed to generate email guesses:', error)
+        showToast('Generation failed, please try again', 'error')
       }
     }
 
@@ -649,10 +649,10 @@ export default {
         const results = await chrome.scripting.executeScript({
           target: { tabId: tab.id },
           func: () => {
-            // 分析LinkedIn个人资料链接
+            // Analyze LinkedIn profile links
             const profileData = []
             
-            // 查找所有个人资料链接
+            // Find all profile links
             const profileSelectors = [
               'a[href*="/in/"]',
               '.search-result__result-link',
@@ -671,7 +671,7 @@ export default {
                     const profileUrl = element.href.split('?')[0] // Remove query params
                     profileLinks.add(profileUrl)
                     
-                    // 尝试提取相关信息
+                    // Try to extract related info
                     const card = element.closest('.search-result, .entity-result, .reusable-search__result')
                     if (card) {
                       const name = card.querySelector('.actor-name, .entity-result__title-text, h3')?.textContent?.trim()
@@ -683,7 +683,7 @@ export default {
                         name: name || 'Unknown',
                         title: title || '',
                         company: company || '',
-                        hasContactInfo: false // 需要进一步检查
+                        hasContactInfo: false // Needs further checking
                       })
                     }
                   }
@@ -697,7 +697,7 @@ export default {
               success: true,
               profileCount: profileLinks.size,
               profiles: profileData,
-              message: `找到 ${profileLinks.size} 个LinkedIn个人资料`
+              message: `Found ${profileLinks.size} LinkedIn profiles`
             }
           }
         })
@@ -705,12 +705,12 @@ export default {
         if (results && results[0] && results[0].result) {
           const result = results[0].result
           profileLinks.value = result.profiles || []
-          showToast(result.message || `分析完成，找到 ${result.profileCount} 个资料`)
+          showToast(result.message || `Analysis complete, found ${result.profileCount} profiles`)
         }
         
       } catch (error) {
-        console.error('分析LinkedIn资料失败:', error)
-        showToast('分析失败，请重试', 'error')
+        console.error('Failed to analyze LinkedIn profiles:', error)
+        showToast('Analysis failed, please try again', 'error')
       } finally {
         isAnalyzing.value = false
       }
@@ -722,6 +722,9 @@ export default {
       if (filterAutoEmails.value) {
         const blacklistPatterns = [
           // No-reply patterns (more comprehensive)
+          /no-?reply/i,           // Matches any email containing noreply
+          /do-?not-?reply/i,      // Matches do-not-reply, donotreply, etc.
+          /noreply/i,             // Matches noreply
           /no-?reply/i,           // 匹配任何包含 noreply 的邮箱
           /do-?not-?reply/i,      // 匹配 do-not-reply, donotreply 等
           /noreply/i,             // 匹配 noreply
@@ -763,15 +766,15 @@ export default {
         
         const filteredCount = originalCount - (filteredEmails?.length || 0)
         if (filteredCount > 0) {
-          console.log(`过滤了 ${filteredCount} 个自动化邮箱`)
+          console.log(`Filtered out ${filteredCount} automated emails`)
         }
       }
       
       emails.value = filteredEmails || []
-      selectedEmails.value = [...(filteredEmails || [])] // 重新选择所有过滤后的邮箱
+      selectedEmails.value = [...(filteredEmails || [])] // Reselect all filtered emails
     }
     
-    // 打开 Buy Me a Coffee 页面
+    // Open Buy Me a Coffee page
     const openBuyMeACoffee = () => {
       chrome.tabs.create({
         url: 'https://www.buymeacoffee.com/fgcui'
@@ -780,7 +783,7 @@ export default {
     
     // Lifecycle
     onMounted(() => {
-      // 初始化时可以检查是否有缓存的提取结果
+      // You can check for cached extraction results on initialization
     })
     
     return {
