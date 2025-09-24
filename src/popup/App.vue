@@ -10,6 +10,9 @@
           <h1>Email Extractor Light</h1>
           <p>轻量级邮箱提取工具</p>
         </div>
+        <div class="header-support" @click="openBuyMeACoffee" title="支持开发者 ❤️">
+          ❤️
+        </div>
       </div>
     </div>
 
@@ -189,16 +192,6 @@
       {{ toast.message }}
     </div>
     
-    <!-- Buy Me a Coffee Button -->
-    <div class="coffee-button-container">
-      <button 
-        class="buy-coffee-btn"
-        @click="openBuyMeACoffee"
-        title="支持开发者"
-      >
-        ☕ Buy me a coffee
-      </button>
-    </div>
   </div>
 </template>
 
@@ -820,7 +813,7 @@ export default {
 <style scoped>
 .email-extractor {
   width: 380px;
-  height: 600px; /* Increased height to match body */
+  height: 520px; /* Reduced height for better fit */
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   position: relative;
   display: flex;
@@ -838,7 +831,24 @@ export default {
 .header-content {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
+}
+
+.header-support {
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: all 0.2s ease;
+  padding: 4px;
+  border-radius: 50%;
+  user-select: none;
+}
+
+.header-support:hover {
+  opacity: 1;
+  transform: scale(1.2);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .logo img {
@@ -864,8 +874,7 @@ export default {
   background: white;
   flex: 1;
   overflow-y: auto;
-  height: calc(100% - 60px); /* Calculate height minus header */
-  padding-bottom: 60px; /* Space for coffee button */
+  height: calc(100% - 60px); /* Only reserve space for header */
 }
 
 .extract-section {
@@ -1335,46 +1344,4 @@ export default {
   background: #e0a800;
 }
 
-/* Buy Me a Coffee Button Styles */
-.coffee-button-container {
-  margin-top: auto;
-  padding: 10px 20px;
-  border-top: 1px solid #eee;
-  text-align: center;
-  background: #fafafa;
-  border-radius: 0 0 8px 8px;
-  flex-shrink: 0; /* 防止按钮被压缩 */
-  position: relative; /* Changed from sticky to relative */
-  z-index: 1; /* Lower z-index than actions */
-}
-
-.buy-coffee-btn {
-  background: linear-gradient(135deg, #FFDD00 0%, #FFB700 100%);
-  color: #000000;
-  border: 2px solid #000000;
-  border-radius: 6px;
-  padding: 6px 12px;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 28px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.buy-coffee-btn:hover {
-  background: linear-gradient(135deg, #FFE033 0%, #FFC000 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-}
-
-.buy-coffee-btn:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
 </style>
